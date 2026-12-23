@@ -1,22 +1,34 @@
 # AI-Powered Healthcare Intelligence Network
-## Run on Windows
-1. Install Python 3.10+ (tick "Add to PATH").
-2. Extract the ZIP, double-click `setup.bat` (needs internet once), then `run.bat`.
 
-Manual commands:
+An educational web app built with Python, Machine Learning and Streamlit.
 
-    python -m venv .venv
-    .venv\Scripts\activate
-    pip install -r requirements.txt
-    python training\train.py
-    python -m pytest
-    streamlit run home.py
+## Features
+- **Disease Prediction:** predicts likely conditions from symptoms (Random Forest).
+- **Medicine Recommendation:** finds medicines with a similar recorded use (TF-IDF, cosine similarity).
+- **Heart Risk Assessment:** estimates risk from 11 clinical inputs.
+- **MediBot:** answers health questions from local notes (FAISS), with optional Groq AI replies.
 
-No API keys needed.
-## Data and limitations (say these in your viva)
-- Disease and medicine files come from github.com/AbhaySingh71/AI-Powered-Healthcare-Intelligence-Network (MIT, see data/REFERENCE_LICENSE.txt; original data source not documented there).
-- Disease data: 4920 rows but only 304 unique. Duplicates are removed before splitting. A perfect score shows the data is synthetic and easy, not clinical accuracy.
-- Heart data: github.com/rikhuijzer/heart-disease-dataset (combined UCI-style records). Verify its licence before redistributing. Zero cholesterol/BP treated as missing.
-- Medicine data has no ingredients; similarity uses use category and description only.
-- MediBot retrieves passages (FAISS + TF-IDF); it does not generate text. The bundled notes are short summaries written for this demo: check them against the linked WHO pages. Add trusted PDF/TXT/MD files to data/knowledge (TXT/MD: first paragraph is the source name).
-- Reports and confusion matrices: reports/model_evaluation.
+## Tech Stack
+Python, Streamlit, Pandas, NumPy, Scikit-learn, FAISS, Plotly, Matplotlib, Pytest
+
+## Run Locally
+Requires Python 3.10 or newer.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python training/train.py
+streamlit run home.py
+```
+
+## Limitations
+- The datasets are small, so model scores do not reflect real clinical accuracy.
+- The medicine data has no ingredients, so suggestions are not confirmed substitutes.
+- The symptom notes are not medically reviewed.
+
+## Disclaimer
+This project is for education only. It does not diagnose or prescribe. In an emergency, contact local emergency services.
+
+## Author
+Bathini Shravya
